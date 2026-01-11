@@ -1,0 +1,850 @@
+body,
+html {
+  height: 100%;
+  font-family: 'Quicksand', sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.bg {
+  /* Location of the image */
+  background-image: url(./img/background.jpg);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  /* This is what makes the background image rescale based
+     on the container's size */
+  background-size: cover;
+
+  /* Set a background color that will be displayed
+     while the background image is loading */
+  background-color: #FEC0CD;
+  height: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  /* Changed from hidden to auto to allow scrolling if needed, but 'hidden' matches original intent. Keeping hidden but ensuring flex works */
+  overflow-y: auto;
+  /* Allow vertical scrolling if content overflows */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Gradient overlay */
+.bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.7) 0%, rgba(118, 75, 162, 0.7) 25%, rgba(240, 147, 251, 0.7) 50%, rgba(245, 87, 108, 0.7) 75%, rgba(79, 172, 254, 0.7) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Floating particles background */
+.bg::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 80% 10%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 90% 60%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 33% 80%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 10% 40%, rgba(255, 255, 255, 0.7), transparent);
+  background-size: 200% 200%;
+  animation: sparkle 20s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes sparkle {
+  0% {
+    background-position: 0% 0%;
+  }
+
+  100% {
+    background-position: 200% 200%;
+  }
+}
+
+
+.img {
+  display: block;
+  /* Changed from inline-block for flex centering */
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  /* top: 20px; Removed top offset */
+  margin-top: 20px;
+  margin-bottom: 30px;
+  width: 350px;
+  filter: drop-shadow(0 10px 30px rgba(255, 255, 255, 0.3));
+  animation: float 3s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+#tap {
+  display: inline-block;
+  z-index: 10;
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff !important;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  padding: 12px 25px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  animation: tapPulse 2s ease-in-out infinite;
+}
+
+@keyframes tapPulse {
+
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  50% {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 6px 30px rgba(255, 255, 255, 0.4);
+  }
+}
+
+#tap:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateX(-50%) scale(1.1);
+  box-shadow: 0 8px 35px rgba(255, 255, 255, 0.5);
+}
+
+#tap:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+.foto {
+  width: 80%;
+  max-width: 400px;
+  min-width: 300px;
+  margin-top: 50px;
+  /* margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 20px; */
+  display: inline-block;
+  /* vertical-align: middle;
+  line-height: normal; */
+}
+
+
+
+/* Paper */
+@import url(https://fonts.googleapis.com/css?family=Roboto);
+@import url(https://fonts.googleapis.com/css?family=Handlee);
+
+
+.paper {
+  font-family: 'Roboto', sans-serif;
+  position: relative;
+  width: 90%;
+  max-width: 800px;
+  min-width: 300px;
+  height: 540px;
+  margin: 20px auto;
+  /* Reduced margin */
+  display: block;
+  line-height: normal;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.paper:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  width: 45px;
+  background: radial-gradient(#616161 6px, transparent 7px) repeat-y;
+  background-size: 30px 30px;
+  border-right: 3px solid #D44147;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+@media screen and (max-width: 768px) {
+  .paper:before {
+    left: 3px;
+    width: 35px;
+    background-size: 28px 28px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .paper:before {
+    left: 2px;
+    width: 30px;
+    background-size: 26px 26px;
+  }
+}
+
+.paper-content {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  bottom: 30px;
+  left: 50px;
+  background: linear-gradient(transparent, transparent 27px, #91D1D3 27px);
+  background-size: 30px 30px;
+  overflow-y: auto;
+}
+
+.paper-content .teks {
+  text-align: left;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  line-height: 30px;
+  padding: 0 10px;
+  margin: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #2c3e50;
+  font-family: 'Handlee', cursive;
+  font-size: 18px;
+  box-sizing: border-box;
+  z-index: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  letter-spacing: 0.3px;
+  position: relative;
+}
+
+.kotak {
+  position: relative;
+  width: 90%;
+  max-width: 550px;
+  min-width: 200px;
+  max-height: 350px;
+  min-height: 100px;
+  /* top: 300px; Removed */
+  margin-top: 20px;
+  padding: 30px 20px;
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.kotak h5 {
+  color: #333;
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn {
+  border-radius: 40px;
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 2px solid;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.btn-outline-danger {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+  border-color: #ff6b6b;
+  color: #fff;
+}
+
+.btn-outline-danger:hover {
+  background: linear-gradient(135deg, #ee5a6f, #ff6b6b);
+  border-color: #ff6b6b;
+  color: #fff;
+}
+
+.btn-outline-info {
+  background: linear-gradient(135deg, #4ecdc4, #44a08d);
+  border-color: #4ecdc4;
+  color: #fff;
+}
+
+.btn-outline-info:hover {
+  background: linear-gradient(135deg, #44a08d, #4ecdc4);
+  border-color: #4ecdc4;
+  color: #fff;
+}
+
+#slideLima {
+  position: relative;
+  /* top: 300px; Removed */
+  margin-top: 20px;
+  z-index: 2;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  10%,
+  30% {
+    transform: scale(1.1);
+  }
+
+  20%,
+  40% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+#slideLima i {
+  filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5));
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5));
+  }
+
+  to {
+    filter: drop-shadow(0 0 40px rgba(255, 0, 0, 0.8));
+  }
+}
+
+#trims {
+  position: relative;
+  /* top: 300px; Removed */
+  margin-top: 20px;
+  display: inline-block;
+  z-index: 2;
+  font-size: 1.5rem;
+  color: #fff !important;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+}
+
+h1 {
+  font-weight: normal;
+}
+
+/* Floating hearts animation */
+.floating-heart {
+  position: fixed;
+  color: #ff6b9d;
+  font-size: 20px;
+  pointer-events: none;
+  z-index: 9998;
+  animation: floatUp 3s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-100vh) scale(0.5);
+  }
+}
+
+/* Smooth transitions */
+* {
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Improve touch targets on mobile */
+@media (hover: none) and (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  #tap {
+    min-height: 44px;
+    padding: 12px 20px;
+  }
+}
+
+/* Prevent text selection on buttons for better UX */
+.btn {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Ensure all content is above background layers */
+.container,
+.paper,
+.kotak,
+#slideSatu,
+#slideLima,
+#trims,
+#tap {
+  position: relative;
+  z-index: 2;
+}
+
+li {
+  display: inline-block;
+  font-size: 16px;
+  list-style-type: none;
+  position: relative;
+  left: -20px;
+  margin-top: 10px;
+  padding: 15px 20px;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  border-radius: 15px;
+  margin: 10px;
+  min-width: 80px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+li:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+li span {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+body {
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+.container {
+  color: #fff;
+  position: relative;
+  /* top: 250px; Removed */
+  margin-top: 20px;
+  padding: 30px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 2;
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container h5 {
+  color: #fff;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Ensure slides also behave well in flex container */
+.slides {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+/* Mobile Responsive Styles */
+@media screen and (max-width: 768px) {
+  .bg {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .container {
+    /* top: 150px; Removed */
+    margin-top: 20px;
+    padding: 20px 15px;
+    margin-left: 10px;
+    margin-right: 10px;
+    max-width: calc(100% - 20px);
+  }
+
+  .container h5 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+  }
+
+  li {
+    padding: 10px 15px;
+    margin: 5px;
+    min-width: 60px;
+    font-size: 12px;
+  }
+
+  li span {
+    font-size: 24px;
+  }
+
+  .img {
+    width: 280px;
+    max-width: 90%;
+    /* top: 10px; Removed */
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+
+  .paper {
+    width: 95%;
+    height: auto;
+    min-height: 400px;
+    max-height: 70vh;
+    margin: 20px auto;
+    border-radius: 15px;
+  }
+
+  .paper:before {
+    left: 3px;
+    width: 35px;
+  }
+
+  .paper-content {
+    left: 40px;
+    top: 20px;
+    bottom: 20px;
+    background: linear-gradient(transparent, transparent 26px, #91D1D3 26px);
+    background-size: 28px 28px;
+  }
+
+  .paper-content .teks {
+    font-size: 16px;
+    line-height: 28px;
+    padding: 0 8px;
+  }
+
+  .kotak {
+    width: 95%;
+    /* top: 150px; Removed */
+    margin-top: 20px;
+    padding: 25px 15px;
+    margin: 0 auto;
+  }
+
+  .kotak h5 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+
+  .btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+    min-height: 48px;
+    /* Better touch target */
+    margin: 5px 0;
+  }
+
+  .kotak .row {
+    margin: 0;
+  }
+
+  .kotak .col-12 {
+    padding: 0 5px;
+  }
+
+  #slideLima {
+    /* top: 150px; Removed */
+    margin-top: 20px;
+  }
+
+  #slideLima i {
+    font-size: 3rem !important;
+  }
+
+  #trims {
+    /* top: 150px; */
+    margin-top: 20px;
+    font-size: 1.2rem;
+    padding: 0 15px;
+  }
+
+  #tap {
+    font-size: 1rem;
+    padding: 10px 20px;
+    bottom: 20px;
+  }
+
+  .container ul {
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .container {
+    /* top: 100px; */
+    margin-top: 20px;
+    padding: 15px 10px;
+  }
+
+  .container h5 {
+    font-size: 0.95rem;
+  }
+
+  li {
+    padding: 8px 12px;
+    margin: 3px;
+    min-width: 50px;
+    font-size: 10px;
+  }
+
+  li span {
+    font-size: 20px;
+  }
+
+  .img {
+    width: 250px;
+  }
+
+  .paper {
+    height: auto;
+    min-height: 350px;
+    max-height: 65vh;
+  }
+
+  .paper-content {
+    left: 35px;
+    background: linear-gradient(transparent, transparent 24px, #91D1D3 24px);
+    background-size: 26px 26px;
+  }
+
+  .paper-content .teks {
+    font-size: 14px;
+    line-height: 26px;
+  }
+
+  .kotak {
+    /* top: 100px; */
+    margin-top: 20px;
+    padding: 20px 10px;
+  }
+
+  .kotak h5 {
+    font-size: 1.1rem;
+  }
+
+  .btn {
+    padding: 12px 15px;
+    font-size: 0.95rem;
+  }
+
+  #slideLima {
+    /* top: 100px; */
+    margin-top: 20px;
+  }
+
+  #slideLima i {
+    font-size: 2.5rem !important;
+  }
+
+  #trims {
+    /* top: 100px; */
+    margin-top: 20px;
+    font-size: 1.1rem;
+  }
+}
+
+/* Fix for very small screens */
+@media screen and (max-width: 360px) {
+  .container {
+    /* top: 80px; */
+    margin-top: 10px;
+    padding: 12px 8px;
+  }
+
+  li {
+    padding: 6px 10px;
+    margin: 2px;
+    min-width: 45px;
+  }
+
+  li span {
+    font-size: 18px;
+  }
+
+  .img {
+    width: 220px;
+  }
+
+  .paper-content .teks {
+    font-size: 13px;
+    line-height: 24px;
+  }
+}
+
+/* Landscape orientation for mobile */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .container {
+    /* top: 30px; */
+    margin-top: 10px;
+    padding: 10px;
+  }
+
+  .paper {
+    max-height: 85vh;
+    margin: 10px auto;
+    height: auto;
+  }
+
+  .kotak {
+    /* top: 30px; */
+    margin-top: 10px;
+    padding: 15px;
+  }
+
+  #slideLima {
+    /* top: 30px; */
+    margin-top: 10px;
+  }
+
+  #trims {
+    /* top: 30px; */
+    margin-top: 10px;
+  }
+
+  .img {
+    width: 200px;
+    margin-bottom: 10px;
+  }
+}
+
+/* Fix scrollbar styling for paper content */
+.paper-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.paper-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+.paper-content::-webkit-scrollbar-thumb {
+  background: rgba(145, 209, 211, 0.5);
+  border-radius: 10px;
+}
+
+.paper-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(145, 209, 211, 0.7);
+}
